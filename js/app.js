@@ -36,9 +36,11 @@
       enabledChords: T.CHORDS.filter((c) => c.def).map((c) => c.id),
     };
   }
+  let firstVisit = false;
   function load() {
     try {
       const raw = localStorage.getItem(KEY);
+      if (!raw) firstVisit = true;
       if (raw) {
         const st = Object.assign(defaults(), JSON.parse(raw));
         // enable scales added in later versions by default, once
@@ -966,6 +968,19 @@
     startPlay(target === 'song');
   }
 
+  // first visit to the browser version: start with a short generated song instead of an empty tab
+  function demoSong() {
+    try {
+      const r = window.Generator.generate({ prompt: 'dark metal riff in E minor', styleId: 'auto', key: 'auto', scaleId: 'auto',
+        bars: 2, song: true, tun: tun(), instrument: S.instrument, seed: 20261217 });
+      S.sections = r.sections.map((x) => ({ id: uid(), name: x.name, bars: x.bars, cells: x.cells }));
+      S.current = 0;
+      S.title = 'Demo song';
+      S.bpm = r.bpm;
+      S.selScale = { root: r.key, id: r.scaleId };
+    } catch (e) { /* keep the empty project */ }
+  }
+
   /* ================= audio analysis ================= */
   let lastAudio = null;
   function bindAudio() {
@@ -1298,6 +1313,15 @@
   function bindMenus() {
     window.addEventListener('resize', () => closeMenus(null));
     document.body.classList.toggle('web', !PJ);
+    // the browser version (e.g. on GitHub Pages) points to the desktop app once, until it is closed
+    let hideBar = false;
+    try { hideBar = localStorage.getItem('rifflab.webbar') === 'off'; } catch (e) { /* ignore */ }
+    $('#webBar').hidden = !!PJ || hideBar;
+    $('#webBarClose').onclick = () => {
+      $('#webBar').hidden = true;
+      try { localStorage.setItem('rifflab.webbar', 'off'); } catch (e) { /* ignore */ }
+      renderTab(); renderFretboard();
+    };
     document.addEventListener('click', (e) => {
       const btn = e.target.closest('.mbtn');
       if (btn) {
@@ -1372,6 +1396,7 @@
   clampCursor();
   A.setDist(false);
   bind();
+  if (firstVisit && !PJ) demoSong();
   renderAll();
   window.Player.setData(S.audio);
   initProject();

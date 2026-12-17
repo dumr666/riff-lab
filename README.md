@@ -4,6 +4,8 @@
 Tablature editor, fretboard, scale and chord suggestions, a riff generator and a practice player
 with loops, markers and slow-down. Desktop app for Windows and Linux, and a browser version.
 
+**[▶ Try it in your browser](https://dumr666.github.io/riff-lab/)**, nothing to install. If you like it, [download the desktop app](../../releases/latest).
+
 ![Riff Lab: tab editor, fretboard, scales and chords](docs/screenshots/main.png)
 
 ## Features
@@ -48,8 +50,9 @@ sudo dnf install yt-dlp ffmpeg-free        # Fedora
 sudo apt install yt-dlp ffmpeg             # Debian / Ubuntu
 ```
 
-**Browser:** open `index.html` from a web server (for example `python3 -m http.server`) or host the repository
-on GitHub Pages. The browser version can do everything except downloading, and it does not keep media files in projects.
+**Browser:** use it at **[dumr666.github.io/riff-lab](https://dumr666.github.io/riff-lab/)**, or serve `index.html` yourself
+(for example `python3 -m http.server`). The browser version can do everything except downloading, and it does not keep
+media files in projects. Your work stays in your browser; nothing is uploaded.
 
 ## How to use it
 

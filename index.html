@@ -4,9 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Riff Lab</title>
+<meta name="description" content="Write guitar and bass riffs: tablature, fretboard, scale and chord suggestions, a riff generator and a practice player with loops, markers and slow-down.">
+<meta property="og:title" content="Riff Lab: write guitar and bass riffs">
+<meta property="og:description" content="Tablature, fretboard, scale and chord suggestions, a riff generator and a practice player. Free, runs in your browser or as a desktop app.">
+<meta property="og:image" content="https://dumr666.github.io/riff-lab/docs/screenshots/main.png">
+<meta property="og:url" content="https://dumr666.github.io/riff-lab/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="build/icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="webBar" class="webbar" hidden>
+  <span>You are trying the <b>browser version</b>. The desktop app for Windows and Linux adds the video downloader and keeps your MP3s and videos in each project.</span>
+  <a class="primary" href="https://github.com/Dumr666/riff-lab/releases/latest" target="_blank" rel="noopener">Download the app</a>
+  <a href="https://github.com/Dumr666/riff-lab" target="_blank" rel="noopener">Source on GitHub</a>
+  <button id="webBarClose" class="ico" title="Hide">✕</button>
+</div>
 <header class="top">
   <div class="brand">🎸 Riff Lab</div>
   <input id="projName" class="projname" type="text" maxlength="60" placeholder="Untitled" title="Project name">

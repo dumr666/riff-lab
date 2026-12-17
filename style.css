@@ -51,6 +51,14 @@ button.link:hover { text-decoration: underline; }
 .pop-h { display: flex; align-items: center; gap: 4px; }
 .pop-h button { padding: 1px 8px; font-size: 12px; }
 .web .desk { display: none !important; }
+.webbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 6px 14px; font-size: 12.5px; flex: none;
+  background: linear-gradient(90deg, rgba(255,157,61,.18), rgba(255,95,162,.14)); border-bottom: 1px solid var(--line); }
+.webbar[hidden] { display: none; }
+.webbar span { flex: 1; min-width: 240px; color: #d7dae3; }
+.webbar a { color: var(--accent); text-decoration: none; white-space: nowrap; }
+.webbar a:hover { text-decoration: underline; }
+.webbar a.primary { background: var(--accent); color: #1a1205; font-weight: 600; padding: 3px 10px; border-radius: 6px; }
+.webbar a.primary:hover { text-decoration: none; filter: brightness(1.08); }
 .chk { cursor: pointer; user-select: none; }
 
 .grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 12px; padding: 12px; align-items: stretch; }
