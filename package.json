@@ -1,6 +1,6 @@
 {
   "name": "riff-lab",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Write guitar and bass riffs: tablature, fretboard, scale and chord suggestions, a riff generator and a practice player",
   "author": {
     "name": "Denis Leskovar",

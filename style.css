@@ -2,7 +2,7 @@
   --bg: #12141a; --panel: #1b1e27; --panel2: #222633; --line: #343a4d;
   --text: #e6e8ee; --mut: #8b92a5;
   --accent: #ff9d3d; --green: #4cd38b; --amber: #f5b942; --blue: #5aa9ff;
-  --red: #ff6b6b; --purple: #ff5fa2; --cw: 24px;
+  --red: #ff6b6b; --purple: #ff5fa2; --violet: #a98bff; --cw: 24px;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -27,6 +27,8 @@ input[type=number] { width: 64px; }
 #selTuning { max-width: 190px; text-overflow: ellipsis; }
 .tbpm { display: flex; align-items: center; gap: 4px; color: var(--mut); font-size: 12px; margin-left: 4px; }
 .tbpm input { width: 56px; color: var(--text); }
+input.secbpm { width: 58px; }
+input.secbpm:not(:placeholder-shown) { border-color: var(--accent); }
 button.ico { padding-left: 7px; padding-right: 7px; }
 button.link { background: none; border: none; color: var(--accent); padding: 0 4px; }
 button.link:hover { text-decoration: underline; }
@@ -245,6 +247,18 @@ body.resizing video { pointer-events: none; }
 .mk b { color: var(--green); }
 .mk i { font-style: normal; color: var(--mut); }
 .mk i:hover { color: var(--red); }
+.tk { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--violet); border-radius: 12px; padding: 0 8px;
+  font-size: 12px; background: var(--panel2); }
+.tk b { color: var(--violet); }
+.beat { display: inline-flex; align-items: center; gap: 5px; min-width: 58px; font-variant-numeric: tabular-nums; color: var(--mut); }
+.beat i { width: 11px; height: 11px; border-radius: 50%; background: var(--panel2); border: 1px solid var(--line); transition: background .06s; }
+.beat.on i { background: var(--violet); border-color: var(--violet); }
+.beat.one i { background: var(--accent); border-color: var(--accent); }
+.frm { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: var(--mut); }
+.frm label { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.frm label.chk { color: var(--text); }
+.frm input[type=number] { width: 70px; }
+#tempoEdit { width: 300px; }
 .toast { position: fixed; right: 14px; bottom: 14px; background: var(--panel2); border: 1px solid var(--accent);
   border-radius: 8px; padding: 6px 12px; z-index: 20; opacity: 0; transition: opacity .2s; pointer-events: none; }
 .toast.on { opacity: 1; }

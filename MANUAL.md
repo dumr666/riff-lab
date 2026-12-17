@@ -74,6 +74,9 @@ green notes are already in your riff and **+orange** notes are missing.
 
 ## Song sections and playback
 
+Each section can have its own tempo: type it in **BPM** above the tab (leave it empty to follow the song tempo in the top bar).
+The generator gives a breakdown of a fast song half the tempo. **▶▶ Song** and the metronome follow these changes.
+
 The **Sections** column holds the parts of your song. **+ New** adds an empty section, **Copy** duplicates the current one,
 ▲ ▼ reorder them, and a double-click renames one. The number of bars is set above the tab with **−** / **+**.
 
@@ -121,6 +124,20 @@ marker to the current time. Drag a marker on the waveform to move it, and click 
 
 **Moving around.** Click the waveform to jump. <kbd>←</kbd> <kbd>→</kbd> step 0.25 s, and holding them scrubs faster and faster.
 <kbd>,</kbd> and <kbd>.</kbd> jump 5 s.
+
+**Metronome along with the song.** Play the track and tap <kbd>T</kbd> on every beat, starting on beat 1 of a bar.
+After four taps the tempo is set from that point and the clicks line up with the music; keep tapping to refine it.
+Songs often change tempo (a half-time breakdown, a slow bridge): tap again where that happens, or press **+** next to Tempo
+to add a change at the play head. The changes show as violet dashed lines on the waveform, with bar lines along the bottom.
+
+- Click a tempo chip (♩120 4/4 · 0:00) to set its BPM and time signature (4/4, 3/4, 2/4, 5/4, 6/4, 6/8, 7/8, 9/8, 12/8),
+  halve or double it, move beat 1 to the play head, or delete it. Drag it on the waveform to move it.
+- <kbd>C</kbd> or **🥁 Click** turns the clicks on and off. They follow the playback speed, the loop and every jump,
+  so they stay in time at 50 % too. The dot next to it flashes on every beat, orange on beat 1.
+- **⚙** sets the clicks (every beat, eighths, sixteenths or triplets) and their volume, and turns on the **count-in**:
+  one bar of clicks before playing and before every round of the loop.
+- **Speed trainer** (also under ⚙): the loop starts slower and gets faster by a step every few rounds, for example
+  from 70 % to 100 % by 5 % every 2 loops. Pressing <kbd>A</kbd> for a new loop starts it again from the lowest speed.
 
 **Video.** Videos appear on the right. Drag the divider to make the video bigger. **Focus** hides the analysis panels,
 **⤢** goes full screen, and a click on the video plays or pauses it.
@@ -205,6 +222,8 @@ In the browser version, **Save** downloads a `.json` file and **Open** loads one
 | <kbd>A</kbd> | Start a 30 s loop here |
 | <kbd>B</kbd> | End the loop here |
 | <kbd>L</kbd> | Loop on / off |
+| <kbd>T</kbd> | Tap tempo (tap every beat, starting on beat 1) |
+| <kbd>C</kbd> | Metronome on / off |
 | <kbd>M</kbd> | Add a marker |
 | <kbd>1</kbd>–<kbd>9</kbd> | Jump to a marker |
 | <kbd>Shift</kbd>+<kbd>1</kbd>–<kbd>9</kbd> | Move that marker here |
@@ -214,5 +233,5 @@ In the browser version, **Save** downloads a `.json` file and **Open** loads one
 | Where | Action |
 |---|---|
 | Fretboard | Click writes a note; Shift+click stays on the step |
-| Waveform | Click jumps; drag selects a loop; drag a loop edge or a marker to move it |
+| Waveform | Click jumps; drag selects a loop; drag a loop edge, a marker or a tempo change to move it |
 | Video | Click plays or pauses; double-click goes full screen |

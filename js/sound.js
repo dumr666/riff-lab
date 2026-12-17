@@ -102,16 +102,19 @@
     voices[stringIdx] = { src, gain };
   }
 
-  function click(when, accent) {
+  // level 0..1; returns the oscillator so that a click scheduled ahead can be cancelled (seek, pause)
+  function click(when, accent, level) {
     init();
     const o = ctx.createOscillator();
     const gn = ctx.createGain();
+    const peak = 0.25 * (level === undefined ? 1 : Math.max(0.001, level));
     o.frequency.value = accent ? 1600 : 1100;
     gn.gain.setValueAtTime(0.0001, when);
-    gn.gain.exponentialRampToValueAtTime(0.25, when + 0.002);
+    gn.gain.exponentialRampToValueAtTime(peak, when + 0.002);
     gn.gain.exponentialRampToValueAtTime(0.0001, when + 0.05);
     o.connect(gn); gn.connect(master);
     o.start(when); o.stop(when + 0.06);
+    return o;
   }
 
   function silence() {

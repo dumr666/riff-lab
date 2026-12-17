@@ -66,6 +66,7 @@
   }
 
   const tun = () => T.getTuning(S.instrument, S.strings, S.tuningId).midi;
+  const secBpm = (sec) => (sec && sec.bpm) || S.bpm;      // a section can have its own tempo
   const cur = () => S.sections[S.current];
   const keyOf = (s, t) => s + ':' + t;
 
@@ -237,9 +238,11 @@
   function renderSections() {
     const box = $('#secList');
     box.innerHTML = S.sections.map((s, i) =>
-      `<div class="sec${i === S.current ? ' on' : ''}" data-i="${i}"><span class="nm">${esc(s.name)}</span><span class="mut">${s.bars} bar${s.bars === 1 ? '' : 's'}</span></div>`).join('');
+      `<div class="sec${i === S.current ? ' on' : ''}" data-i="${i}"><span class="nm">${esc(s.name)}</span><span class="mut">${s.bars} bar${s.bars === 1 ? '' : 's'}${s.bpm ? ' · ' + s.bpm + ' BPM' : ''}</span></div>`).join('');
     $('#secTitle').textContent = cur().name;
     $('#barCount').textContent = cur().bars;
+    if (document.activeElement !== $('#secBpm')) $('#secBpm').value = cur().bpm || '';
+    $('#secBpm').placeholder = S.bpm;
   }
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -641,7 +644,7 @@
       }
       if ($('#chkMetro').checked && st % 4 === 0) A.click(P.next, st % SPB === 0);
       P.queue.push({ time: P.next, si, t: st, notes });
-      P.next += 60 / S.bpm / 4;
+      P.next += 60 / secBpm(sec) / 4;
       P.idx = (P.idx + 1) % P.seq.length;
     }
   }
@@ -685,7 +688,7 @@
     const t = tun();
     let out = `${S.title}\n${S.instrument === 'bass' ? 'Bass' : 'Guitar'} ${S.strings} strings, ${T.getTuning(S.instrument, S.strings, S.tuningId).name}, ${S.bpm} BPM\n`;
     for (const sec of S.sections) {
-      out += `\n[${sec.name}]\n`;
+      out += `\n[${sec.name}]${sec.bpm ? ' ' + sec.bpm + ' BPM' : ''}\n`;
       for (let s = S.strings - 1; s >= 0; s--) {
         let line = (T.noteName(t[s]) + ' ').slice(0, 2) + '|';
         for (let i = 0; i < sec.bars * SPB; i++) {
@@ -962,7 +965,7 @@
       tun: tun(), instrument: S.instrument, seed,
     });
     snapshot();
-    const made = r.sections.map((s) => ({ id: uid(), name: s.name, bars: s.bars, cells: s.cells }));
+    const made = r.sections.map((s) => ({ id: uid(), name: s.name, bars: s.bars, cells: s.cells, bpm: s.bpm || null }));
     if (target === 'song') {
       S.sections = made; S.current = 0;
       if (S.title === 'Untitled') S.title = r.styleName + ' song';
@@ -1167,7 +1170,7 @@
     };
     $('#selStrings').onchange = (e) => changeLayout(S.instrument, +e.target.value, S.tuningId);
     $('#selTuning').onchange = (e) => { S.tuningId = e.target.value; S.selChord = null; renderAll(); };
-    $('#bpm').onchange = (e) => { S.bpm = Math.max(40, Math.min(260, +e.target.value || 110)); e.target.value = S.bpm; save(); };
+    $('#bpm').onchange = (e) => { S.bpm = Math.max(40, Math.min(260, +e.target.value || 110)); e.target.value = S.bpm; renderSections(); save(); };
     $('#selAdvance').onchange = (e) => { S.advance = +e.target.value; save(); };
     $('#chkDist').onchange = (e) => A.setDist(e.target.checked);
     $('#btnPlay').onclick = () => startPlay(false);
@@ -1204,6 +1207,13 @@
     bindLayout();
     bindProjects();
 
+    $('#secBpm').onchange = (e) => {
+      const v = Math.round(+e.target.value);
+      snapshot();
+      cur().bpm = v ? Math.max(30, Math.min(300, v)) : null;
+      e.target.value = cur().bpm || '';
+      renderSections(); save();
+    };
     $('#barDec').onclick = () => setBars(cur().bars - 1);
     $('#barInc').onclick = () => setBars(cur().bars + 1);
 

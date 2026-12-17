@@ -434,7 +434,11 @@
       out.push(chorus);
       out.push(sec('Verse 2', styleId, L, verseProg));
       out.push(copy(chorus));
-      if (parts.breakdown) out.push(sec('Breakdown', 'breakdown', L, verseProg));
+      if (parts.breakdown) {
+        const bd = sec('Breakdown', 'breakdown', L, verseProg);
+        if (heavy && bpm >= 120) bd.bpm = Math.round(bpm / 2);      // half time: slow and heavy
+        out.push(bd);
+      }
       if (parts.solo) out.push(sec('Solo', 'solo', L, rnd() < 0.5 ? verseProg : chorusProg));
       out.push(copy(chorus));
       out.push(sec('Outro', styleId, half, verseProg));

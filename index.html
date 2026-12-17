@@ -57,7 +57,7 @@
     <button id="btnPlay" class="primary" title="Play this section (Space in the tab)">▶</button>
     <button id="btnPlayAll" title="Play the whole song">▶▶ Song</button>
     <button id="btnStop" title="Stop">■</button>
-    <label class="tbpm" title="Tempo">BPM <input id="bpm" type="number" min="40" max="260" value="110"></label>
+    <label class="tbpm" title="Song tempo. A section can have its own tempo (BPM above the tab).">BPM <input id="bpm" type="number" min="40" max="260" value="110"></label>
     <label class="tog" title="Metronome click"><input type="checkbox" id="chkMetro" hidden>Click</label>
     <label class="tog" title="Distorted guitar sound"><input type="checkbox" id="chkDist" hidden>Dist</label>
   </div>
@@ -105,8 +105,45 @@
     <button id="plAddMark" title="Add a marker at the current time (M)">+ Marker</button>
     <div id="plMarks" class="pl-marks"></div>
     <span class="spacer"></span>
+    <span class="pl-grp">Tempo
+      <span id="plTempo" class="pl-marks"></span>
+      <button id="plTap" title="Play the track and tap along on the beat, starting on beat 1: the tempo is set from there (T)">Tap</button>
+      <button id="plAddTempo" class="ico" title="Add a tempo change at the play head">+</button>
+    </span>
+    <span class="pl-grp">
+      <button id="plMetro" title="Metronome that follows the track, its tempo changes and the playback speed (C)">🥁 Click</button>
+      <span id="plBeat" class="beat" title="Current beat"><i></i><b></b></span>
+      <div class="menu">
+        <button class="mbtn ico" data-menu="#plMetroMenu" title="Metronome, count-in and speed trainer">⚙</button>
+        <div class="mlist right pop" id="plMetroMenu" hidden>
+          <div class="pop-h"><b>Metronome</b></div>
+          <div class="frm">
+            <label>Clicks <select id="mSub"><option value="1">Every beat</option><option value="2">Eighths</option><option value="4">Sixteenths</option><option value="3">Triplets</option></select></label>
+            <label>Volume <input id="mVol" type="range" min="0" max="100" value="70"></label>
+            <label class="chk"><input type="checkbox" id="mCount"> Count-in: one bar of clicks before playing and before every loop</label>
+          </div>
+          <hr>
+          <div class="pop-h"><b>Speed trainer</b><span class="mut">&nbsp;for the loop</span></div>
+          <div class="frm">
+            <label class="chk"><input type="checkbox" id="trOn"> Speed up the loop step by step</label>
+            <label>From <select id="trStart"><option value="40">40 %</option><option value="45">45 %</option><option value="50">50 %</option><option value="55">55 %</option><option value="60">60 %</option><option value="65">65 %</option><option value="70" selected>70 %</option><option value="75">75 %</option><option value="80">80 %</option><option value="85">85 %</option><option value="90">90 %</option><option value="95">95 %</option></select>
+              to <select id="trTarget"><option value="60">60 %</option><option value="65">65 %</option><option value="70">70 %</option><option value="75">75 %</option><option value="80">80 %</option><option value="85">85 %</option><option value="90">90 %</option><option value="95">95 %</option><option value="100" selected>100 %</option><option value="105">105 %</option><option value="110">110 %</option><option value="115">115 %</option><option value="120">120 %</option></select></label>
+            <label>Add <select id="trStep"><option value="2">2 %</option><option value="5" selected>5 %</option><option value="10">10 %</option></select>
+              every <select id="trEvery"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="6">6</option><option value="8">8</option></select> loops</label>
+          </div>
+        </div>
+      </div>
+    </span>
     <span id="kbMode" class="kb" title="Click into the tab to type frets, Esc to give the keys back to the player"></span>
     <button data-help="keys" class="link">Shortcuts</button>
+  </div>
+  <div class="mlist pop" id="tempoEdit" hidden>
+    <div class="pop-h"><b>Tempo from <span id="teAt"></span></b><span class="spacer"></span><button id="teDel">Delete</button></div>
+    <div class="frm">
+      <label>BPM <input id="teBpm" type="number" min="20" max="320" step="0.5"> <button id="teHalf" title="Half the tempo">÷2</button><button id="teDouble" title="Double the tempo">×2</button></label>
+      <label>Time <select id="teSig"><option>4/4</option><option>3/4</option><option>2/4</option><option>5/4</option><option>6/4</option><option>6/8</option><option>7/8</option><option>9/8</option><option>12/8</option></select></label>
+      <button id="teHere" title="Move this tempo change so that beat 1 is at the play head">Beat 1 is at the play head</button>
+    </div>
   </div>
 
   </div>
@@ -123,6 +160,8 @@
       <div class="ctl">
         <span class="mut">Bars</span>
         <button id="barDec">−</button><b id="barCount">2</b><button id="barInc">+</button>
+        <span class="mut">BPM</span>
+        <input id="secBpm" class="secbpm" type="number" min="30" max="300" placeholder="song" title="Tempo of this section. Empty = the song tempo from the top bar.">
         <span class="mut">Step</span>
         <select id="selAdvance" title="How far the cursor moves after you type a fret">
           <option value="1">1/16</option><option value="2">1/8</option><option value="4">1/4</option>

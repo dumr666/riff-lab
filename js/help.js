@@ -2,7 +2,7 @@
 (function (g) {
   'use strict';
   const $ = (s) => document.querySelector(s);
-  const VERSION = '1.1.0';                       // keep in step with package.json (the desktop app reports its own)
+  const VERSION = '1.2.0';                       // keep in step with package.json (the desktop app reports its own)
   const AUTHOR = 'Denis Leskovar';
   const EMAIL = 'leskovar.denis@gmail.com';
   const REPO = 'https://github.com/Dumr666/riff-lab';
@@ -39,6 +39,8 @@
       [k('A'), 'Start a 30 s loop here'],
       [k('B'), 'End the loop here'],
       [k('L'), 'Loop on / off'],
+      [k('T'), 'Tap tempo: tap on every beat, starting on beat 1'],
+      [k('C'), 'Metronome on / off'],
       [k('M'), 'Add a marker'],
       [k('1') + '–' + k('9'), 'Jump to a marker'],
       [k('Shift+1') + '–' + k('9'), 'Move that marker here'],
@@ -46,7 +48,7 @@
     <h4>Waveform and video</h4>${table([
       ['Click', 'Jump there'],
       ['Drag', 'Select a loop'],
-      ['Drag a loop edge or a marker', 'Move it'],
+      ['Drag a loop edge, a marker or a tempo change', 'Move it'],
       ['Click / double-click the video', 'Play-pause / full screen'],
     ])}`;
 
@@ -60,6 +62,7 @@
       <li>Every row of the tab is a string, every column a 1/16 step. Bars are set with <b>−</b> / <b>+</b>.</li>
       <li><b>Step</b> sets how far the cursor jumps after <kbd>Enter</kbd> or a fretboard click.</li>
       <li>A song is made of <b>sections</b> (intro, verse, chorus…). Add, copy, reorder and rename them in the right column.</li>
+      <li>Each section can have its own tempo: <b>BPM</b> above the tab. Leave it empty to use the song tempo from the top bar.</li>
       <li><b>▶</b> plays the section, <b>▶▶ Song</b> plays all sections in order. <b>Click</b> turns on the metronome,
         <b>Dist</b> a distorted sound.</li>
     </ul>
@@ -88,6 +91,14 @@
         on the waveform.</li>
       <li>Press <kbd>M</kbd> to drop numbered markers (up to 9) and <kbd>1</kbd>–<kbd>9</kbd> to jump to them.
         Markers are numbered in time order.</li>
+      <li><b>Metronome along with the song.</b> Play the track and tap <kbd>T</kbd> on every beat, starting on beat 1: after four taps
+        the tempo is set from there and the clicks line up with the music. Where the song changes tempo (a breakdown, a slow part),
+        tap again there, or add a change with <b>+</b>. Click a tempo chip to set the BPM, the time signature (4/4, 3/4, 6/8, 7/8…),
+        to halve or double it, or to put beat 1 at the play head. <kbd>C</kbd> or <b>🥁 Click</b> turns the clicks on. They follow
+        the playback speed and the loop, and the dot flashes on every beat (orange on beat 1).</li>
+      <li><b>⚙</b> next to it: clicks on every beat, eighths, sixteenths or triplets, the click volume, a <b>count-in</b> (one bar before
+        playing and before every loop), and the <b>speed trainer</b>, which starts the loop slower and speeds it up step by step,
+        e.g. from 70 % to 100 % by 5 % every 2 loops.</li>
       <li><b>Analyze</b> guesses the key, scales and chords of the track, or of the loop only. It works best on guitar, bass or keys.</li>
       <li>While you type in the tab, the keys belong to the tab editor. Press <kbd>Esc</kbd> to give them back to the player.
         The badge in the player shows who has them.</li>

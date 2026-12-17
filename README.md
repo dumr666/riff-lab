@@ -58,7 +58,7 @@ Lists the chords that fit the scale and shows which notes are already in your ri
 <td valign="top">
 
 ### 🔁 Practice player
-Load an MP3 or a video. Slow it down to **5 % without changing the pitch**. Press **A** for a 30 s loop and **B** to set its end. Number keys jump to markers.
+Load an MP3 or a video. Slow it down to **5 % without changing the pitch**. Press **A** for a 30 s loop and **B** to set its end. A **metronome that follows the song**: tap the tempo, add tempo changes, count-in and a **speed trainer** for the loop.
 
 </td>
 <td valign="top">
@@ -135,6 +135,7 @@ and <kbd>?</kbd> shows every keyboard shortcut.
 | <kbd>Space</kbd> | Play / stop the section | Play / pause |
 | <kbd>A</kbd> / <kbd>B</kbd> | | Start a 30 s loop / end the loop here |
 | <kbd>M</kbd> / <kbd>L</kbd> | | Add a marker / loop on or off |
+| <kbd>T</kbd> / <kbd>C</kbd> | | Tap tempo / metronome on or off |
 | <kbd>Esc</kbd> | Leave the tab, the keys go back to the player | |
 
 </details>
