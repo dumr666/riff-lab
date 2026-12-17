@@ -1,77 +1,147 @@
-# 🎸 Riff Lab
+<div align="center">
 
-**Write guitar and bass riffs and practise along with songs.**
-Tablature editor, fretboard, scale and chord suggestions, a riff generator and a practice player
-with loops, markers and slow-down. Desktop app for Windows and Linux, and a browser version.
+<img src="build/icon.png" width="96" alt="Riff Lab logo">
 
-**[▶ Try it in your browser](https://dumr666.github.io/riff-lab/)**, nothing to install. If you like it, [download the desktop app](../../releases/latest).
+# Riff Lab
 
-![Riff Lab: tab editor, fretboard, scales and chords](docs/screenshots/main.png)
+**Write guitar and bass riffs. Find the scales and chords that fit. Practise along with any song.**
 
-## Features
+[![Try it in your browser](https://img.shields.io/badge/▶_Try_it_in_your_browser-ff9d3d?style=for-the-badge)](https://dumr666.github.io/riff-lab/)
+&nbsp;
+[![Download](https://img.shields.io/badge/⬇_Download_the_app-2b3245?style=for-the-badge)](https://github.com/Dumr666/riff-lab/releases/latest)
 
-- **Tab editor**: click a cell and type the fret. Guitars with 6 to 9 strings and basses with 4 to 6, with standard, drop and lowered tunings.
-- **Fretboard**: click to write notes, Shift+click to stack chords. It shows the notes of your riff, the selected scale and chord voicings.
-- **Scales that fit**: lists the scales that contain your notes, best fit first. There are 32 scale types, from major, minor and the modes to Hijaz, Hijaz Kar, Nikriz, Persian, Hirajoshi, In Sen and Pelog.
-- **Chords in context**: lists the chords that fit the scale and shows which notes are already in the riff and which are missing. You can play a chord or insert it into the tab.
-- **Song sections**: intro, verse, chorus and so on. Play one section or the whole song, with a metronome and a distorted guitar sound.
-- **Riff generator**: describe what you want (*"fast dark thrash riff in E minor"*) and it writes a riff or a whole song as tablature. It works offline and uses musical rules, not AI audio.
-- **Practice player** for MP3s and videos:
-  - Slow down to 5 % without changing the pitch.
-  - Start a 30 s loop with **A**, set its end with **B**, or drag the loop edges.
-  - Add numbered markers (up to 9) and jump to them with the number keys.
-  - Videos play in a resizable panel beside the tab.
-- **Audio analysis**: finds the key, the scales and the chords of a track, or of the looped part only.
-- **Downloader** (desktop app): gets a video or audio track from a link with [yt-dlp](https://github.com/yt-dlp/yt-dlp). The Windows version includes it.
-- **Projects**: each project is a folder in `Documents/Riff Lab` that holds the tab and its media. Changes are saved automatically.
+![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-rpm%20%7C%20deb%20%7C%20AppImage-FCC624?logo=linux&logoColor=black)
+![Browser](https://img.shields.io/badge/Browser-no%20install-4cd38b?logo=googlechrome&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-| Practice player with video, loop and markers | Generator |
-|---|---|
-| ![Player](docs/screenshots/player.png) | ![Generator](docs/screenshots/generator.png) |
+<br>
 
-## Download
+<img src="docs/screenshots/main.png" alt="Riff Lab: tab editor, fretboard, scale and chord suggestions" width="100%">
 
-Get the latest version from the **[Releases page](../../releases/latest)**.
+</div>
 
-| System | File | How to install |
-|---|---|---|
-| Windows 10/11 | `Riff-Lab-<version>-portable.exe` | Download it and run it. Nothing gets installed, and the downloader is built in. |
-| Fedora, RHEL, openSUSE | `riff-lab-<version>.x86_64.rpm` | `sudo dnf install ./riff-lab-<version>.x86_64.rpm` |
-| Debian, Ubuntu, Mint | `riff-lab_<version>_amd64.deb` | `sudo apt install ./riff-lab_<version>_amd64.deb` |
-| Other Linux | `Riff-Lab-<version>-x86_64.AppImage` | `chmod +x Riff-Lab-*.AppImage`, then run it |
+<br>
 
-**Windows:** the exe is not code-signed, so SmartScreen may warn the first time you run it.
-Click **More info → Run anyway**.
+## ✨ Features
 
-**Linux:** the downloader uses the `yt-dlp` and `ffmpeg` installed on your system:
+<table>
+<tr>
+<td width="50%" valign="top">
 
-```bash
-sudo dnf install yt-dlp ffmpeg-free        # Fedora
-sudo apt install yt-dlp ffmpeg             # Debian / Ubuntu
-```
+### 🎼 Tab editor
+Click a cell and type the fret. Guitars with **6 to 9 strings** and basses with **4 to 6**, with standard, drop and lowered tunings.
 
-**Browser:** use it at **[dumr666.github.io/riff-lab](https://dumr666.github.io/riff-lab/)**, or serve `index.html` yourself
-(for example `python3 -m http.server`). The browser version can do everything except downloading, and it does not keep
-media files in projects. Your work stays in your browser; nothing is uploaded.
+</td>
+<td width="50%" valign="top">
 
-## How to use it
+### 🎸 Fretboard
+Click to write notes, Shift+click to stack a chord. It shows your riff, the selected scale and chord voicings.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### 🧭 Scales that fit
+Lists the scales that contain your notes, best fit first. **32 scale types**: major, minor and the modes, Hijaz, Hijaz Kar, Nikriz, Persian, Hirajoshi, In Sen, Pelog and more.
+
+</td>
+<td valign="top">
+
+### 🎹 Chords in context
+Lists the chords that fit the scale and shows which notes are already in your riff and which are missing. Play a chord, or insert it into the tab.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### 🔁 Practice player
+Load an MP3 or a video. Slow it down to **5 % without changing the pitch**. Press **A** for a 30 s loop and **B** to set its end. Number keys jump to markers.
+
+</td>
+<td valign="top">
+
+### ✨ Riff generator
+Type *"fast dark thrash riff in E minor"* and it writes a riff or a whole song as tablature. It works offline, with musical rules.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### 🎧 Audio analysis
+Finds the key, the scales and the chords of a track, or of the looped part only.
+
+</td>
+<td valign="top">
+
+### 📁 Projects and downloads
+Each project is a folder with its tab, MP3s and videos, and it saves automatically. The desktop app can download a video or audio track from a link.
+
+</td>
+</tr>
+</table>
+
+## 📸 Screenshots
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/player.png" alt="Practice player with video, loop and markers"><br><sub><b>Practice player</b>: video, A–B loop, markers, 75 % speed</sub></td>
+<td width="50%"><img src="docs/screenshots/generator.png" alt="Riff and song generator"><br><sub><b>Generator</b>: describe it and it writes the tab</sub></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/shortcuts.png" alt="Keyboard shortcuts"><br><sub><b>Built-in manual and shortcuts</b> (F1, ?)</sub></td>
+<td><img src="docs/screenshots/about.png" alt="About"><br><sub><b>About</b></sub></td>
+</tr>
+</table>
+
+## ⬇️ Download
+
+Get the latest version from the **[Releases page](https://github.com/Dumr666/riff-lab/releases/latest)**.
+
+| | System | Download | Install |
+|:-:|---|---|---|
+| 🪟 | **Windows** 10 / 11 | the `.exe` | Run it. Nothing gets installed, and the downloader is built in. |
+| 🎩 | **Fedora**, RHEL, openSUSE | the `.rpm` | `sudo dnf install ./riff-lab-*.rpm` |
+| 🐧 | **Debian**, Ubuntu, Mint | the `.deb` | `sudo apt install ./riff-lab_*.deb` |
+| 📦 | **Any Linux** | the `.AppImage` | `chmod +x Riff-Lab-*.AppImage`, then run it |
+| 🌐 | **Browser** | nothing | Open **[dumr666.github.io/riff-lab](https://dumr666.github.io/riff-lab/)** |
+
+> [!NOTE]
+> **Windows:** the exe is not code-signed, so SmartScreen may warn the first time. Click **More info → Run anyway**.
+>
+> **Linux:** the downloader uses the `yt-dlp` and `ffmpeg` installed on your system:
+> `sudo dnf install yt-dlp ffmpeg-free` (Fedora) or `sudo apt install yt-dlp ffmpeg` (Debian/Ubuntu).
+>
+> **Browser:** it can do everything except downloading, and media files are not kept in projects.
+> Your work stays in your browser and nothing is uploaded.
+
+## 📖 How to use it
 
 Read the **[manual](MANUAL.md)**. It is also in the app under **Help → Manual** (<kbd>F1</kbd>),
-and **Help → Keyboard shortcuts** (<kbd>?</kbd>) lists every key.
+and <kbd>?</kbd> shows every keyboard shortcut.
 
-The most used keys:
+<details>
+<summary><b>⌨️ Most used keys</b></summary>
+<br>
 
 | Key | Tab editor (click into the tab) | Player (tab not focused) |
 |---|---|---|
 | <kbd>0</kbd>–<kbd>9</kbd> | Write a fret (two digits quickly for 10–24) | Jump to marker 1–9 |
-| <kbd>←</kbd> <kbd>→</kbd> | Previous / next step | Step back / forward (hold to scrub) |
+| <kbd>←</kbd> <kbd>→</kbd> | Previous / next step | Step back / forward, hold to scrub |
 | <kbd>↑</kbd> <kbd>↓</kbd> | Higher / lower string | Speed +5 % / −5 % |
 | <kbd>Space</kbd> | Play / stop the section | Play / pause |
 | <kbd>A</kbd> / <kbd>B</kbd> | | Start a 30 s loop / end the loop here |
 | <kbd>M</kbd> / <kbd>L</kbd> | | Add a marker / loop on or off |
 | <kbd>Esc</kbd> | Leave the tab, the keys go back to the player | |
 
-## Building from source
+</details>
+
+<details>
+<summary><b>🛠️ Building from source</b></summary>
+<br>
 
 You need [Node.js](https://nodejs.org) 20 or newer.
 
@@ -79,19 +149,19 @@ You need [Node.js](https://nodejs.org) 20 or newer.
 git clone https://github.com/Dumr666/riff-lab.git
 cd riff-lab
 npm ci
-npm start                 # run the desktop app
-npm run web               # or serve the browser version on http://localhost:8080
+npm start          # run the desktop app
+npm run web        # or serve the browser version on http://localhost:8080
 ```
 
 Packages go into `dist/`:
 
 ```bash
-./build-linux.sh          # .rpm, .deb and .AppImage (the .rpm needs rpm-build: sudo dnf install rpm-build)
-./build-win.sh            # portable Windows .exe, built on Linux without Wine
+./build-linux.sh   # .rpm, .deb and .AppImage (the .rpm needs rpm-build)
+./build-win.sh     # portable Windows .exe, built on Linux without Wine
 ```
 
 `build-win.sh` runs `scripts/fetch-win-tools.sh` first. That script downloads `yt-dlp.exe` and `ffmpeg.exe` into `vendor/win`,
-checks their checksums, and then they are packed into the exe. They are not kept in git because they are large.
+checks their checksums, and they are packed into the exe. They are too large to keep in git.
 
 The code is plain JavaScript, HTML and CSS with no build step:
 
@@ -107,22 +177,28 @@ The code is plain JavaScript, HTML and CSS with no build step:
 | `js/help.js` | Manual, shortcuts and About |
 | `main.js`, `preload.js` | Electron: project folders, the downloader |
 
-## Privacy
+</details>
 
-Everything runs on your computer. Riff Lab has no account, no tracking and no server. The only time it goes online is
-when you use the downloader or **Update downloader**.
+## 🔒 Privacy
 
-## License
+Everything runs on your computer. Riff Lab has no account, no tracking and no server.
+It only goes online when you use the downloader.
+
+## 📄 License
 
 [MIT](LICENSE) © 2026 Denis Leskovar
 
-The Windows version includes [yt-dlp](https://github.com/yt-dlp/yt-dlp) (Unlicense) and [FFmpeg](https://ffmpeg.org)
+<sub>The Windows version includes [yt-dlp](https://github.com/yt-dlp/yt-dlp) (Unlicense) and [FFmpeg](https://ffmpeg.org)
 (GPL v3, a [gyan.dev](https://www.gyan.dev/ffmpeg/builds/) build; its license is next to it in the app's `resources/bin`,
 and the source code is at [ffmpeg.org](https://ffmpeg.org/download.html)). Both run as separate programs.
-The app itself is built with [Electron](https://www.electronjs.org).
+The app is built with [Electron](https://www.electronjs.org).</sub>
 
-## Author
+---
 
-**Denis Leskovar**, [leskovar.denis@gmail.com](mailto:leskovar.denis@gmail.com)
+<div align="center">
 
-Bug reports and ideas are welcome as [issues](../../issues).
+Made by **Denis Leskovar** · [leskovar.denis@gmail.com](mailto:leskovar.denis@gmail.com)
+
+Found a bug or have an idea? [Open an issue](https://github.com/Dumr666/riff-lab/issues).
+
+</div>
