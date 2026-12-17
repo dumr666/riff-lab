@@ -85,14 +85,21 @@ In the top bar, **▶** plays the current section and **▶▶ Song** plays all 
 **✨ Generate** writes music for your instrument and tuning from a short description, for example:
 
 - *fast dark thrash riff in E minor*
-- *slow doomy sludge, 60 bpm*
+- *metalcore breakdown*
+- *shred solo in A harmonic minor*
+- *full metalcore song with breakdown and solo*
 - *arabic hijaz metal riff in D*
-- *funky dorian groove*
 
-It understands styles (metal chug, thrash gallop, djent, doom, punk, rock, blues boogie, funk, clean arpeggio,
-lead melody), keys, scales and tempo. **Result** chooses whether it replaces this section, adds a new one, or writes a whole song
-(intro, verse, chorus, bridge, outro). Every click gives a new take, and <kbd>Ctrl+Z</kbd> brings back the previous one.
-It runs offline with musical rules. It writes tablature, not audio.
+At the top of the dialog choose what to write:
+
+- **Riff** writes one section. **Result** chooses whether it replaces this section or is added as a new one.
+- **Whole song** writes a song from scratch and replaces all sections: intro, verse 1, chorus, verse 2, chorus,
+  breakdown, solo, chorus and outro. Untick **Breakdown** or **Solo** to leave them out, and **Bars per part** sets the length.
+  Writing *full song*, *with breakdown* or *without solo* in the description does the same.
+
+It understands styles (metal chug, metalcore, metalcore breakdown, thrash gallop, djent, doom, punk, rock, blues boogie,
+funk, clean arpeggio, lead melody, guitar solo), keys, scales and tempo. Every click gives a new take, and
+<kbd>Ctrl+Z</kbd> brings back the previous one. It runs offline with musical rules. It writes tablature, not audio.
 
 ## Practising along with a song
 

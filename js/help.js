@@ -2,7 +2,7 @@
 (function (g) {
   'use strict';
   const $ = (s) => document.querySelector(s);
-  const VERSION = '1.0.0';                       // keep in step with package.json (the desktop app reports its own)
+  const VERSION = '1.1.0';                       // keep in step with package.json (the desktop app reports its own)
   const AUTHOR = 'Denis Leskovar';
   const EMAIL = 'leskovar.denis@gmail.com';
   const REPO = 'https://github.com/Dumr666/riff-lab';
@@ -74,8 +74,10 @@
     </ul>
 
     <h4>Generator</h4>
-    <p><b>✨ Generate</b> writes a riff or a whole song from a description such as <i>“fast dark thrash riff in E minor”</i>.
-      It works offline with musical rules, for your instrument and tuning. Click again for another take, <kbd>Ctrl+Z</kbd> undoes.</p>
+    <p><b>✨ Generate</b> writes music from a description such as <i>“fast dark thrash riff in E minor”</i>, for your instrument and tuning.
+      Choose <b>Riff</b> for one section, or <b>Whole song</b> for a song from scratch: intro, two verses, the chorus three times,
+      a breakdown, a solo and an outro (tick which ones you want). Styles include metalcore, metalcore breakdowns and guitar solos.
+      It works offline with musical rules. Click again for another take, <kbd>Ctrl+Z</kbd> undoes.</p>
 
     <h3>Practising along with a song</h3>
     <ul>

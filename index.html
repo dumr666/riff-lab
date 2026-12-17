@@ -240,9 +240,14 @@
 </dialog>
 
 <dialog id="genDlg">
-  <h3>✨ Riff &amp; song generator</h3>
-  <p class="mut">Describe what you want. It writes tablature for your current instrument and tuning, and plays it.
-    It works offline with musical rules: it composes riffs, it does not generate audio.</p>
+  <div class="gen-head">
+    <h3>✨ Generator</h3>
+    <span class="seg" id="genMode">
+      <button data-gm="riff" class="on" title="One riff: replaces this section or adds a new one">Riff</button>
+      <button data-gm="song" title="A whole song from scratch: replaces all sections">Whole song</button>
+    </span>
+  </div>
+  <p class="mut" id="genIntro"></p>
   <textarea id="genPrompt" class="prompt" spellcheck="false"
     placeholder="e.g. fast dark thrash riff in E minor, 180 bpm"></textarea>
   <div class="examples" id="genExamples"></div>
@@ -250,14 +255,18 @@
     <label>Style <select id="genStyle"></select></label>
     <label>Key <select id="genKey"></select></label>
     <label>Scale <select id="genScale"></select></label>
-    <label>Bars <select id="genBars"><option>1</option><option>2</option><option selected>4</option><option>8</option></select></label>
-    <label>Result
+    <label><span id="genBarsLbl">Bars</span> <select id="genBars"><option>1</option><option>2</option><option selected>4</option><option>8</option></select></label>
+    <label class="g-riff">Result
       <select id="genTarget">
         <option value="replace">Replace this section</option>
         <option value="add">Add as new section</option>
-        <option value="song">Whole song (replaces everything)</option>
       </select>
     </label>
+    <div class="g-song gen-parts">
+      <span>Include</span>
+      <label class="chk"><input type="checkbox" id="genBreakdown" checked> Breakdown</label>
+      <label class="chk"><input type="checkbox" id="genSolo" checked> Solo</label>
+    </div>
     <label class="chk"><input type="checkbox" id="genTempo" checked> Set tempo and distortion</label>
   </div>
   <div class="info" id="genStatus"></div>

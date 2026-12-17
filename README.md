@@ -64,7 +64,7 @@ Load an MP3 or a video. Slow it down to **5 % without changing the pitch**. Pres
 <td valign="top">
 
 ### ✨ Riff generator
-Type *"fast dark thrash riff in E minor"* and it writes a riff or a whole song as tablature. It works offline, with musical rules.
+Type *"fast dark thrash riff in E minor"* and it writes a riff, or a **whole song** with verses, choruses, a **metalcore breakdown** and a **solo**, as tablature. It works offline, with musical rules.
 
 </td>
 </tr>

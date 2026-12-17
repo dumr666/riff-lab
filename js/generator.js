@@ -7,6 +7,8 @@
 
   const STYLES = [
     { id: 'metal', name: 'Metal chug', bpm: 140, dist: true, heavy: true, scales: ['minor', 'phrygian'] },
+    { id: 'metalcore', name: 'Metalcore', bpm: 150, dist: true, heavy: true, scales: ['minor', 'phrygian', 'harmMinor'] },
+    { id: 'breakdown', name: 'Metalcore breakdown', bpm: 130, dist: true, heavy: true, scales: ['minor', 'phrygian'] },
     { id: 'thrash', name: 'Thrash gallop', bpm: 180, dist: true, heavy: true, scales: ['phrygian', 'harmMinor', 'minor'] },
     { id: 'djent', name: 'Djent groove', bpm: 120, dist: true, heavy: true, scales: ['phrygian', 'minor'] },
     { id: 'doom', name: 'Doom / sludge', bpm: 65, dist: true, heavy: true, scales: ['minor', 'blues', 'phrygian'] },
@@ -15,9 +17,12 @@
     { id: 'blues', name: 'Blues boogie', bpm: 95, dist: false, scales: ['blues', 'pentMin'] },
     { id: 'funk', name: 'Funk groove', bpm: 100, dist: false, scales: ['dorian', 'pentMin'] },
     { id: 'arpeggio', name: 'Clean arpeggio', bpm: 80, dist: false, scales: ['minor', 'major', 'dorian'] },
-    { id: 'lead', name: 'Lead melody / solo', bpm: 110, dist: true, scales: ['pentMin', 'minor', 'harmMinor', 'pentMaj'] },
+    { id: 'lead', name: 'Lead melody', bpm: 110, dist: true, scales: ['pentMin', 'minor', 'harmMinor', 'pentMaj'] },
+    { id: 'solo', name: 'Guitar solo', bpm: 120, dist: true, scales: ['minor', 'harmMinor', 'pentMin', 'phrygDom'] },
   ];
   const styleById = (id) => STYLES.find((s) => s.id === id);
+  // a whole song needs a main riff style: a breakdown or a solo is a part of a song, not its verse
+  const SONG_BASE = { breakdown: 'metalcore', solo: 'rock' };
 
   // chord root offsets (semitones from the key) per bar, by scale family
   const FAMILY = { minor: 'minor', pentMin: 'minor', phrygian: 'phryg', harmMinor: 'harm', major: 'major',
@@ -47,15 +52,20 @@
 
   /* ---------- prompt parsing ---------- */
   const STYLE_WORDS = [
-    ['djent', /djent|polyrhythm|meshuggah/], ['thrash', /thrash|gallop|speed metal|slayer|metallica/],
+    ['djent', /djent|polyrhythm|meshuggah/], ['breakdown', /breakdown|deathcore|beatdown/],
+    ['metalcore', /metalcore|post.?hardcore|melodic hardcore|\bcore\b/],
+    ['thrash', /thrash|gallop|speed metal|slayer|metallica/],
     ['doom', /doom|sludge|stoner/], ['punk', /punk|pop.?punk|skate/],
     ['blues', /blues|boogie|shuffle/], ['funk', /funk|groove|slap/],
     ['arpeggio', /ballad|clean|arpegg|fingerpick|fingerstyle|intro|pretty|gentle|sad song/],
-    ['lead', /solo|lead|melod|shred/], ['rock', /rock|riff/], ['metal', /metal|chug|palm.?mut|brutal|heavy/],
+    ['solo', /solo|shred/], ['lead', /lead|melod/], ['rock', /rock|riff/], ['metal', /metal|chug|palm.?mut|brutal|heavy/],
   ];
   function parsePrompt(text) {
     const t = (text || '').toLowerCase();
     const out = { styleId: null, key: null, mode: null, scaleId: null, bpm: null, tempoMod: 1, mood: null };
+    out.song = /\b(whole|full|complete|entire)\s+(song|track)\b|\bsong with\b/.test(t);
+    out.breakdown = /\b(no|without)\s+(a\s+)?breakdown/.test(t) ? false : (/breakdown/.test(t) ? true : null);
+    out.solo = /\b(no|without)\s+(a\s+)?solo/.test(t) ? false : (/solo|shred/.test(t) ? true : null);
     for (const [id, re] of STYLE_WORDS) if (re.test(t)) { out.styleId = id; break; }
     const k = t.match(/\bin\s+([a-g])([#b]?)\s*(minor|major|min|maj|m)?\b/);
     if (k) {
@@ -87,7 +97,12 @@
     const tun = o.tun, n = tun.length, bass = o.instrument === 'bass';
     const P = parsePrompt(o.prompt);
 
-    const styleId = o.styleId && o.styleId !== 'auto' ? o.styleId : (P.styleId || 'rock');
+    let styleId = o.styleId && o.styleId !== 'auto' ? o.styleId : (P.styleId || 'rock');
+    const song = !!(o.song || P.song);
+    const parts = Object.assign({ breakdown: true, solo: true }, o.parts || {});
+    if (P.breakdown !== null) parts.breakdown = P.breakdown;
+    if (P.solo !== null) parts.solo = P.solo;
+    if (song && SONG_BASE[styleId]) styleId = SONG_BASE[styleId];
     const style = styleById(styleId);
     const key = o.key !== null && o.key !== undefined && o.key !== 'auto' ? +o.key : (P.key !== null ? P.key : pc(tun[0]));
 
@@ -102,6 +117,8 @@
     const sc = T.scaleById(scaleId);
     const rel = sc.iv;
     const relSet = new Set(rel);
+    // breakdown stab: the dissonant half step up in heavy styles (or when the scale has it), a fourth otherwise
+    const stab = style.heavy || relSet.has(1) ? 1 : 5;
     const bpm = P.bpm || Math.round(style.bpm * P.tempoMod);
 
     /* --- fretboard helpers --- */
@@ -172,10 +189,12 @@
         const rp = rootAt(i);
         const step = base + i;
         if (c === 'P') put(cells, step, powerChord(rp), bars);
+        else if (c === 'X') put(cells, step, powerChord(rp + stab), bars);
         else if (c === 'R') put(cells, step, [posLow(rp)], bars);
         else if (c === 'M') {
-          const offs = rel.filter((x) => x !== 0);
-          const p = rp + pick(offs);
+          // a note of the scale (in the key, not built on the chord root) within an octave above the chugged root
+          const cand = scalePool(rp + 1, rp + 12);
+          const p = cand.length ? pick(cand) : rp + 12;
           put(cells, step, [posNear(p, rp - tun[0], 3)], bars);
         }
       }
@@ -186,6 +205,15 @@
       'RR.RR.RRRR.RR.RR', 'R..RR.R.R..RR.R.', 'RRRRR.RRRRRRR.RR'];
     const TAILS = ['RRR.', 'R.RR', 'P..P', 'R...', '.PP.'];
     const GROUPS = [[3, 3, 3, 3, 4], [3, 3, 4, 3, 3], [4, 3, 3, 3, 3], [3, 3, 2, 3, 3, 2], [2, 3, 3, 2, 3, 3]];
+
+    // metalcore: open-string pedal chugs with melody notes on the higher strings
+    const CORE = ['RRMRRMRRMRRMRMRM', 'R.RMR.RMRRMRR.MM', 'RMRMRMRMRRRRMRMR', 'RRRMRRRMRRMRMRMM', 'R.R.RMRMR.R.RMMM'];
+    // breakdowns: half-time, syncopated chugs with rests; 'X' is a dissonant stab a half step up
+    const BREAK = ['P..R..R.P..R..R.', 'P...R.R.P...R.RR', 'P.....P.....P.X.', 'R.R...R.R...X...',
+      'P..RR..RP..RR.X.', 'RR..R..RRR..R...', 'P.....R.R.....X.', 'P..R.R..P..R.R..'];
+    const BREAK_END = ['P.......X.......', 'P..R..R.X...X...', 'RRRRRRRRX.......', 'P.P.P.P.X...P...'];
+    // chorus: big open power chords, two per bar
+    const CHORUS = ['P.......P.......', 'P.....P.....P...', 'P...P.P.P...P.P.', 'P.....P.P.....P.', 'P.P.P.P.P.P.P.P.'];
 
     function melodicRhythm(weights, density) {
       const on = [0];
@@ -233,9 +261,51 @@
       });
     }
 
+    /* --- solo: fast scale runs and held notes high on the neck, landing on chord tones --- */
+    function soloSection(cells, bars, prog) {
+      const pool = scalePool(tun[Math.max(0, n - 4)] + 3, tun[n - 1] + 15);
+      if (!pool.length) return;
+      const clampI = (i) => Math.max(0, Math.min(pool.length - 1, i));
+      let idx = Math.floor(pool.length * 0.5), hand = Math.max(0, pool[idx] - tun[n - 1]);
+      const place = (step, i) => {
+        const pos = posNear(pool[i], hand, -0.4);
+        hand = pos.f;
+        put(cells, step, [pos], bars);
+      };
+      const nearestTone = (i, pcs) => {
+        let best = i, bd = 99;
+        for (let j = clampI(i - 3); j <= clampI(i + 3); j++) if (pcs.includes(pc(pool[j])) && Math.abs(j - i) < bd) { bd = Math.abs(j - i); best = j; }
+        return best;
+      };
+      for (let b = 0; b < bars; b++) {
+        const base = b * SPB, last = b === bars - 1;
+        const cp = chordPcs(prog[(b * 2) % prog.length]).pcs;
+        let st = 0;
+        while (st < 16) {
+          if (last && st >= 8) {                                   // end of the solo: hold the key note
+            idx = nearestTone(idx, [pc(key)]);
+            place(base + 8, idx);
+            break;
+          }
+          if (st % 4 === 0 && rnd() < 0.6) {                       // a run of four sixteenths
+            const dir = idx > pool.length * 0.75 ? -1 : idx < pool.length * 0.25 ? 1 : (rnd() < 0.5 ? -1 : 1);
+            const step = rnd() < 0.75 ? 1 : 2;
+            for (let k = 0; k < 4; k++) { if (k) idx = clampI(idx + dir * step); place(base + st + k, idx); }
+            st += 4;
+          } else {
+            idx = st % 4 === 0 ? nearestTone(idx, cp) : clampI(idx + pick([-2, -1, 1, 2]));
+            place(base + st, idx);
+            st += st % 4 === 0 && rnd() < 0.35 ? 4 : 2;
+          }
+        }
+      }
+    }
+
     /* --- one section --- */
     function section(sid, bars, prog) {
       const cells = {};
+      if (sid === 'solo') { soloSection(cells, bars, prog); return cells; }
+      const breakPat = pick(BREAK);
       const rootAtBar = (b, half) => rootOf(prog[(b * 2 + (half || 0)) % prog.length]);
       let basePat = pick(BANK);
       let rhythm = null;
@@ -250,6 +320,25 @@
             if (last && bars > 1) pat = pat.slice(0, 12) + 'PP..';
             pat = withAccent(pat).split('').map((c, i) => (c === 'R' && i > 0 && rnd() < 0.12 ? 'M' : c)).join('');
             emit(cells, base, bars, pat, rootAt);
+            break;
+          }
+          case 'metalcore': {
+            if (b % 2 === 0 || !rhythm) rhythm = pick(CORE);
+            let pat = rhythm;
+            if (last && bars > 1) pat = pat.slice(0, 12) + pick(['PP..', 'P.P.', 'X...']);
+            emit(cells, base, bars, withAccent(pat), rootAt);
+            break;
+          }
+          case 'breakdown': {
+            // the same groove on the open low root, again and again, with a heavier ending
+            const pat = last ? pick(BREAK_END) : (b === bars - 2 && rnd() < 0.5 ? pick(BREAK) : breakPat);
+            emit(cells, base, bars, pat, () => rootOf(0));
+            break;
+          }
+          case 'chorus': {
+            if (!rhythm) rhythm = pick(CHORUS);
+            const r0 = rootAtBar(b, 0), r1 = rootAtBar(b, 1);
+            emit(cells, base, bars, last && bars > 1 ? 'P.......P...P...' : rhythm, (i) => (i < 8 ? r0 : r1));
             break;
           }
           case 'thrash': {
@@ -332,14 +421,23 @@
     const out = [];
     const heavy = !!style.heavy;
     const verseProg = progression(scaleId, 4, heavy);
-    if (o.song) {
-      const chorusStyle = heavy ? 'punk' : styleId;
+    if (song) {
+      // intro, two verses, the chorus three times, an optional breakdown and solo, outro
+      const L = [2, 4, 8].includes(+o.bars) ? +o.bars : 4, half = Math.max(2, L / 2);
+      const chorusStyle = heavy || styleId === 'rock' ? 'chorus' : (styleId === 'lead' ? 'arpeggio' : styleId);
       const chorusProg = progression(scaleId, 4, false);
-      const spec = [
-        ['Intro', 'arpeggio', 2, verseProg], ['Verse', styleId, 4, verseProg],
-        ['Chorus', chorusStyle, 4, chorusProg], ['Bridge', 'lead', 4, chorusProg], ['Outro', styleId, 2, verseProg],
-      ];
-      for (const [name, sid, bars, prog] of spec) out.push({ name, bars, cells: section(sid, bars, prog) });
+      const chorus = { name: 'Chorus', bars: L, cells: section(chorusStyle, L, chorusProg) };
+      const copy = (x) => ({ name: x.name, bars: x.bars, cells: Object.assign({}, x.cells) });
+      const sec = (name, sid, bars, prog) => ({ name, bars, cells: section(sid, bars, prog) });
+      out.push(sec('Intro', heavy || styleId === 'punk' ? (rnd() < 0.5 ? 'arpeggio' : styleId) : 'arpeggio', half, verseProg));
+      out.push(sec('Verse 1', styleId, L, verseProg));
+      out.push(chorus);
+      out.push(sec('Verse 2', styleId, L, verseProg));
+      out.push(copy(chorus));
+      if (parts.breakdown) out.push(sec('Breakdown', 'breakdown', L, verseProg));
+      if (parts.solo) out.push(sec('Solo', 'solo', L, rnd() < 0.5 ? verseProg : chorusProg));
+      out.push(copy(chorus));
+      out.push(sec('Outro', styleId, half, verseProg));
       const last = out[out.length - 1], step = (last.bars - 1) * SPB;
       for (let i = step; i < last.bars * SPB; i++) clearStep(last.cells, i);
       put(last.cells, step, powerChord(rootOf(0)), last.bars);
@@ -347,7 +445,7 @@
       const bars = Math.max(1, Math.min(8, o.bars || 4));
       out.push({ name: style.name, bars, cells: section(styleId, bars, progression(scaleId, bars, heavy)) });
     }
-    return { sections: out, bpm, key, scaleId, styleId, styleName: style.name, dist: style.dist };
+    return { sections: out, bpm, key, scaleId, styleId, styleName: style.name, dist: style.dist, song, parts };
   }
 
   g.Generator = { STYLES, parsePrompt, generate };

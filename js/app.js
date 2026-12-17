@@ -910,9 +910,24 @@
 
   /* ================= generator ================= */
   const GEN_EXAMPLES = [
-    'fast dark thrash riff in E minor', 'slow doomy sludge, 60 bpm', 'djent groove', 'clean sad arpeggio intro',
-    'bluesy boogie in A', 'arabic hijaz metal riff in D', 'happy punk song', 'funky dorian groove', 'epic lead melody in D minor',
+    'fast dark thrash riff in E minor', 'metalcore breakdown', 'shred solo in A harmonic minor', 'slow doomy sludge, 60 bpm',
+    'djent groove', 'full metalcore song with breakdown and solo', 'arabic hijaz metal riff in D', 'clean sad arpeggio intro',
+    'bluesy boogie in A', 'happy punk song', 'funky dorian groove', 'epic lead melody in D minor',
   ];
+  // Riff = one section; Whole song = intro, verses, choruses, breakdown, solo, outro from scratch
+  function setGenMode(m) {
+    S.genMode = m === 'song' ? 'song' : 'riff';
+    const song = S.genMode === 'song';
+    $('#genDlg').dataset.mode = S.genMode;
+    document.querySelectorAll('#genMode button').forEach((b) => b.classList.toggle('on', b.dataset.gm === S.genMode));
+    $('#genBarsLbl').textContent = song ? 'Bars per part' : 'Bars';
+    $('#genBars').querySelector('option[value="1"], option:first-child').disabled = song;
+    if (song && $('#genBars').value === '1') $('#genBars').value = '4';
+    $('#genIntro').textContent = song
+      ? 'Writes a whole song from scratch: intro, two verses, the chorus three times, breakdown, solo and outro. It replaces all sections (Ctrl+Z brings them back).'
+      : 'Describe a riff. It is written as tablature for your instrument and tuning, and played. Offline, with musical rules: it writes tabs, not audio.';
+    $('#genGo').textContent = song ? 'Generate song and play' : 'Generate and play';
+  }
   function bindGenerator() {
     const G = window.Generator;
     $('#genStyle').innerHTML = '<option value="auto">Auto (from description)</option>'
@@ -925,7 +940,9 @@
     $('#genExamples').addEventListener('click', (e) => {
       if (e.target.dataset.ex) { $('#genPrompt').value = e.target.dataset.ex; runGenerator(); }
     });
-    $('#btnGen').onclick = () => { $('#genDlg').showModal(); $('#genPrompt').focus(); };
+    document.querySelectorAll('#genMode button').forEach((b) => { b.onclick = () => { setGenMode(b.dataset.gm); save(); }; });
+    setGenMode(S.genMode);
+    $('#btnGen').onclick = () => { setGenMode(S.genMode); $('#genDlg').showModal(); $('#genPrompt').focus(); };
     $('#genClose').onclick = () => $('#genDlg').close();
     $('#genGo').onclick = runGenerator;
     $('#genPrompt').addEventListener('keydown', (e) => {
@@ -934,11 +951,14 @@
   }
   function runGenerator() {
     stopPlay();
-    const target = $('#genTarget').value;
+    // "full song ..." in the description switches to the whole song mode
+    if (S.genMode !== 'song' && window.Generator.parsePrompt($('#genPrompt').value).song) setGenMode('song');
+    const target = S.genMode === 'song' ? 'song' : $('#genTarget').value;
     const seed = Math.floor(Math.random() * 2147483647);
     const r = window.Generator.generate({
       prompt: $('#genPrompt').value, styleId: $('#genStyle').value, key: $('#genKey').value,
       scaleId: $('#genScale').value, bars: +$('#genBars').value, song: target === 'song',
+      parts: { breakdown: $('#genBreakdown').checked, solo: $('#genSolo').checked },
       tun: tun(), instrument: S.instrument, seed,
     });
     snapshot();
@@ -964,7 +984,8 @@
     clampCursor();
     renderAll();
     const sc = T.scaleById(r.scaleId);
-    $('#genStatus').textContent = `${r.styleName} in ${T.NAMES[r.key]} ${sc.name}, ${r.bpm} BPM (take #${seed % 10000}).`;
+    const what = r.song ? `${r.styleName} song, ${r.sections.length} parts` : r.styleName;
+    $('#genStatus').textContent = `${what} in ${T.NAMES[r.key]} ${sc.name}, ${r.bpm} BPM (take #${seed % 10000}).`;
     startPlay(target === 'song');
   }
 
