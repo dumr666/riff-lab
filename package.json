@@ -1,0 +1,88 @@
+{
+  "name": "riff-lab",
+  "version": "1.0.0",
+  "description": "Write guitar and bass riffs: tablature, fretboard, scale and chord suggestions, a riff generator and a practice player",
+  "author": {
+    "name": "Denis Leskovar",
+    "email": "leskovar.denis@gmail.com"
+  },
+  "homepage": "https://github.com/Dumr666/riff-lab",
+  "license": "MIT",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "web": "python3 -m http.server 8080",
+    "rpm": "electron-builder --linux rpm",
+    "win": "electron-builder --win",
+    "linux": "electron-builder --linux"
+  },
+  "build": {
+    "appId": "local.rifflab.app",
+    "productName": "Riff Lab",
+    "files": [
+      "index.html",
+      "style.css",
+      "main.js",
+      "preload.js",
+      "js/**/*",
+      "build/icon.png"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "linux": {
+      "target": [
+        "rpm",
+        "deb",
+        "AppImage"
+      ],
+      "executableName": "riff-lab",
+      "category": "AudioVideo",
+      "icon": "build/icon.png",
+      "syncDesktopName": true,
+      "maintainer": "Denis Leskovar <leskovar.denis@gmail.com>",
+      "synopsis": "Write guitar and bass riffs"
+    },
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "build/icon.png",
+      "signAndEditExecutable": false,
+      "extraResources": [
+        {
+          "from": "vendor/win",
+          "to": "bin",
+          "filter": [
+            "yt-dlp.exe",
+            "ffmpeg.exe",
+            "ffmpeg-LICENSE.txt"
+          ]
+        }
+      ]
+    },
+    "copyright": "© 2026 Denis Leskovar",
+    "rpm": {
+      "artifactName": "riff-lab-${version}.${arch}.${ext}"
+    },
+    "deb": {
+      "artifactName": "riff-lab_${version}_amd64.${ext}"
+    },
+    "appImage": {
+      "artifactName": "Riff-Lab-${version}-x86_64.${ext}"
+    },
+    "portable": {
+      "artifactName": "Riff-Lab-${version}-portable.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "desktopName": "riff-lab.desktop",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Dumr666/riff-lab.git"
+  }
+}

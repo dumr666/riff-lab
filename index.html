@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riff Lab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">🎸 Riff Lab</div>
+  <input id="projName" class="projname" type="text" maxlength="60" placeholder="Untitled" title="Project name">
+  <div class="menu">
+    <button class="mbtn" data-menu="#mFile">File ▾</button>
+    <div class="mlist" id="mFile" hidden>
+      <button id="btnNew">New project</button>
+      <button id="btnOpen">Open…<kbd>Ctrl+O</kbd></button>
+      <button id="btnSave">Save<kbd>Ctrl+S</kbd></button>
+      <button id="btnSaveAs">Save as…<kbd>Ctrl+Shift+S</kbd></button>
+      <button id="btnFolder" class="desk">Show project folder</button>
+      <hr>
+      <button id="btnExport">Export tab as text…</button>
+    </div>
+  </div>
+  <div class="menu">
+    <button class="mbtn" data-menu="#mMedia">Media ▾</button>
+    <div class="mlist" id="mMedia" hidden>
+      <label>Open MP3 or video in the player…<input type="file" id="plAudioIn" accept="audio/*,video/*,.mp3,.wav,.ogg,.m4a,.flac,.mp4,.mkv,.webm,.mov" hidden></label>
+      <button id="btnDownload">Download from a link…</button>
+      <hr>
+      <label>Analyze an audio file (key, scales, chords)…<input type="file" id="audioIn" accept="audio/*,video/*,.mp3,.wav,.ogg,.m4a,.flac,.mp4,.mkv,.webm,.mov" hidden></label>
+    </div>
+  </div>
+  <button id="btnGen" class="primary" title="Generate a riff or a whole song from a description">✨ Generate</button>
+  <input type="file" id="fileIn" accept=".json,application/json" hidden>
+  <span class="tsep"></span>
+  <div class="tgrp" title="Instrument, strings and tuning">
+    <select id="selInstr"><option value="guitar">Guitar</option><option value="bass">Bass</option></select>
+    <select id="selStrings" title="Strings"></select>
+    <select id="selTuning" title="Tuning"></select>
+  </div>
+  <span class="tsep"></span>
+  <div class="tgrp">
+    <button id="btnPlay" class="primary" title="Play this section (Space in the tab)">▶</button>
+    <button id="btnPlayAll" title="Play the whole song">▶▶ Song</button>
+    <button id="btnStop" title="Stop">■</button>
+    <label class="tbpm" title="Tempo">BPM <input id="bpm" type="number" min="40" max="260" value="110"></label>
+    <label class="tog" title="Metronome click"><input type="checkbox" id="chkMetro" hidden>Click</label>
+    <label class="tog" title="Distorted guitar sound"><input type="checkbox" id="chkDist" hidden>Dist</label>
+  </div>
+  <span class="spacer"></span>
+  <button id="btnUndo" class="ico" title="Undo (Ctrl+Z)">↶</button>
+  <button id="btnRedo" class="ico" title="Redo (Ctrl+Shift+Z)">↷</button>
+  <div class="menu">
+    <button class="mbtn" data-menu="#mHelp">Help ▾</button>
+    <div class="mlist right" id="mHelp" hidden>
+      <button data-help="manual">Manual<kbd>F1</kbd></button>
+      <button data-help="keys">Keyboard shortcuts<kbd>?</kbd></button>
+      <hr>
+      <button data-help="about">About Riff Lab</button>
+    </div>
+  </div>
+</header>
+
+<section id="player" class="player" hidden>
+ <div class="pl-wrap">
+  <div class="pl-main">
+  <div class="pl-row">
+    <b id="plName" class="pl-name"></b>
+    <span id="plNeed" class="warn" hidden>Open this file again (Media → Open MP3 or video) to use its markers.</span>
+    <button id="plPlay" class="primary">▶</button>
+    <span id="plTime" class="pl-time">0:00 / 0:00</span>
+    <span class="pl-grp">Speed
+      <input id="plRate" type="range" min="5" max="150" step="5" value="100">
+      <span id="plRateTxt" class="pl-val">100%</span>
+      <button data-r="10">10</button><button data-r="25">25</button><button data-r="50">50</button><button data-r="75">75</button><button data-r="100">100</button>
+    </span>
+    <span class="pl-grp">Loop
+      <button id="plSetA" title="Start a 30 s loop here (A)">A</button>
+      <button id="plSetB" title="End the loop here (B)">B</button>
+      <button id="plLoop" title="Loop on / off (L)">⟲ Loop</button>
+      <span id="plLoopTxt" class="mut"></span>
+      <button id="plClearLoop" title="Clear loop">✕</button>
+    </span>
+    <span class="pl-grp">Vol <input id="plVol" type="range" min="0" max="100" value="80"></span>
+    <span class="spacer"></span>
+    <button id="plAnalyze">Analyze track</button>
+    <button id="plClose" title="Close the player">✕</button>
+  </div>
+  <canvas id="plWave" title="Click = jump, drag = select a loop"></canvas>
+  <div class="pl-row">
+    <button id="plAddMark" title="Add a marker at the current time (M)">+ Marker</button>
+    <div id="plMarks" class="pl-marks"></div>
+    <span class="spacer"></span>
+    <span id="kbMode" class="kb" title="Click into the tab to type frets, Esc to give the keys back to the player"></span>
+    <button data-help="keys" class="link">Shortcuts</button>
+  </div>
+
+  </div>
+ </div>
+</section>
+
+<div class="work" id="work">
+<main class="grid" id="grid">
+  <!-- 1. riff + fretboard -->
+  <section class="panel" id="pEditor">
+    <div class="blk" id="blkTab">
+    <div class="ph">
+      <h2><button class="fold" data-fold="#blkTab" title="Hide / show">▾</button>Riff: <span id="secTitle"></span></h2>
+      <div class="ctl">
+        <span class="mut">Bars</span>
+        <button id="barDec">−</button><b id="barCount">2</b><button id="barInc">+</button>
+        <span class="mut">Step</span>
+        <select id="selAdvance" title="How far the cursor moves after you type a fret">
+          <option value="1">1/16</option><option value="2">1/8</option><option value="4">1/4</option>
+        </select>
+      </div>
+    </div>
+    <div id="tab" tabindex="0"></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="blk" id="blkFb">
+    <div class="ph">
+      <h2><button class="fold" data-fold="#blkFb" title="Hide / show">▾</button>Fretboard</h2>
+      <div class="ctl">
+        <label class="chk" title="Show the notes of this section on the fretboard"><input type="checkbox" id="chkPart" checked> Riff notes</label>
+        <label class="chk" title="After a click on the fretboard the cursor moves to the next step (Shift+click stays)"><input type="checkbox" id="chkAdv" checked> Advance</label>
+        <button id="btnClearOv" title="Hide the selected scale and chord">Clear</button>
+      </div>
+    </div>
+    <div id="fb"></div>
+    <div class="legend">
+      <span><i class="lg part"></i>riff</span>
+      <span><i class="lg scale"></i>scale</span>
+      <span><i class="lg have"></i>chord, in riff</span>
+      <span><i class="lg miss"></i>chord, to add</span>
+      <span><i class="lg voice"></i>voicing</span>
+    </div>
+      </div>
+  </section>
+
+  <!-- 2. sections -->
+  <aside class="panel" id="pSections">
+    <div class="ph"><h2><button class="fold" data-fold="#pSections" title="Hide / show">▾</button>Sections</h2>
+      <div class="ctl"><button id="secUp" class="ico" title="Move up">▲</button><button id="secDown" class="ico" title="Move down">▼</button></div></div>
+    <div id="secList"></div>
+    <div class="row">
+      <button id="secAdd" class="primary" title="New empty section">+ New</button>
+      <button id="secDup" title="Copy this section">Copy</button>
+      <button id="secDel" title="Delete this section">Delete</button>
+    </div>
+    <p class="mut">Double-click a name to rename it.</p>
+  </aside>
+
+  <!-- 3. scales and chords, side by side -->
+  <div class="lower" id="lower">
+  <section class="panel" id="pScales">
+    <div class="ph">
+      <h2><button class="fold" data-fold="#pScales" title="Hide / show">▾</button>Scales</h2>
+      <div class="ctl">
+        <select id="keySel" title="Only scales in this key"></select>
+        <span class="seg" id="scopeSeg" title="Which notes the suggestions look at">
+          <button data-scope="part" class="on">Section</button>
+          <button data-scope="all">Song</button>
+        </span>
+        <div class="menu">
+          <button class="mbtn" data-menu="#scaleTypes" title="Which scale types are suggested">Types <span id="scaleCount" class="mut"></span> ▾</button>
+          <div class="mlist right pop" id="scaleTypes" hidden>
+            <div class="pop-h"><b>Scale types</b><span class="spacer"></span>
+              <button data-types="scale" data-set="def">Default</button><button data-types="scale" data-set="all">All</button><button data-types="scale" data-set="none">None</button></div>
+            <div class="pills" id="scalePills"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="info" id="scaleInfo"></div>
+    <div class="cards" id="scaleList"></div>
+  </section>
+  <div class="split v" id="rowSplit" title="Drag to resize"></div>
+  <section class="panel" id="pChords">
+    <div class="ph">
+      <h2><button class="fold" data-fold="#pChords" title="Hide / show">▾</button>Chords</h2>
+      <div class="ctl">
+        <label class="chk" title="Only chords built from the scale"><input type="checkbox" id="chkOnlyScale" checked> In scale</label>
+        <div class="menu">
+          <button class="mbtn" data-menu="#chordTypes" title="Which chord types are suggested">Types <span id="chordCount" class="mut"></span> ▾</button>
+          <div class="mlist right pop" id="chordTypes" hidden>
+            <div class="pop-h"><b>Chord types</b><span class="spacer"></span>
+              <button data-types="chord" data-set="def">Default</button><button data-types="chord" data-set="all">All</button><button data-types="chord" data-set="none">None</button></div>
+            <div class="pills" id="chordPills"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="info" id="chordInfo"></div>
+    <div class="cards" id="chordList"></div>
+  </section>
+  </div>
+  <div class="split v" id="sideSplit" title="Drag to resize"></div>
+</main>
+
+<div class="split v" id="dockSplit" title="Drag to resize the video" hidden></div>
+<aside class="dock" id="videoDock" hidden>
+  <div class="dock-bar">
+    <b>Video</b>
+    <span class="spacer"></span>
+    <button id="dockFocus" title="Hide the analysis panels so the video and the tab get all the room">Focus</button>
+    <button id="dockFull" title="Full screen">⤢</button>
+  </div>
+  <div class="dock-view">
+    <video id="plVideo" playsinline title="Click = play/pause, double-click = full screen"></video>
+  </div>
+</aside>
+</div>
+
+<dialog id="dlg">
+  <h3>Export tab</h3>
+  <p class="mut">ASCII tab (copy and paste anywhere):</p>
+  <textarea id="asciiOut" readonly spellcheck="false"></textarea>
+  <div class="row">
+    <button id="btnCopy" class="primary">Copy</button>
+    <span class="spacer"></span>
+    <button id="btnClose">Close</button>
+  </div>
+</dialog>
+
+<dialog id="genDlg">
+  <h3>✨ Riff &amp; song generator</h3>
+  <p class="mut">Describe what you want. It writes tablature for your current instrument and tuning, and plays it.
+    It works offline with musical rules: it composes riffs, it does not generate audio.</p>
+  <textarea id="genPrompt" class="prompt" spellcheck="false"
+    placeholder="e.g. fast dark thrash riff in E minor, 180 bpm"></textarea>
+  <div class="examples" id="genExamples"></div>
+  <div class="gen-grid">
+    <label>Style <select id="genStyle"></select></label>
+    <label>Key <select id="genKey"></select></label>
+    <label>Scale <select id="genScale"></select></label>
+    <label>Bars <select id="genBars"><option>1</option><option>2</option><option selected>4</option><option>8</option></select></label>
+    <label>Result
+      <select id="genTarget">
+        <option value="replace">Replace this section</option>
+        <option value="add">Add as new section</option>
+        <option value="song">Whole song (replaces everything)</option>
+      </select>
+    </label>
+    <label class="chk"><input type="checkbox" id="genTempo" checked> Set tempo and distortion</label>
+  </div>
+  <div class="info" id="genStatus"></div>
+  <div class="row">
+    <button id="genGo" class="primary">Generate and play</button>
+    <span class="mut">Click again for another take. Ctrl+Z undoes.</span>
+    <span class="spacer"></span>
+    <button id="genClose">Close</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast"></div>
+
+<dialog id="helpDlg">
+  <div class="help-h">
+    <span class="seg" id="helpTabs">
+      <button data-help="manual">Manual</button><button data-help="keys">Shortcuts</button><button data-help="about">About</button>
+    </span>
+    <span class="spacer"></span>
+    <button id="helpClose">Close</button>
+  </div>
+  <div id="helpBody" class="help-body"></div>
+</dialog>
+
+<dialog id="openDlg">
+  <h3>Open project</h3>
+  <p class="mut">Each project is a folder in <b>Documents/Riff Lab</b> with its tablature and its videos and MP3s.</p>
+  <div id="projList" class="proj-list"></div>
+  <div class="row">
+    <button id="openBrowse">Open a .json file…</button>
+    <button id="openFolder">Show projects folder</button>
+    <span class="spacer"></span>
+    <button id="openClose">Close</button>
+  </div>
+</dialog>
+
+<dialog id="nameDlg">
+  <h3>Name your project</h3>
+  <p class="mut">A folder with this name is created in Documents/Riff Lab. It holds the project, and every video and MP3 you add.</p>
+  <input id="nameInput" class="prompt one" type="text" maxlength="60" spellcheck="false" placeholder="e.g. Desert Storm">
+  <div class="row"><button id="nameOk" class="primary">OK</button><button id="nameCancel">Cancel</button></div>
+</dialog>
+
+<dialog id="dlDlg">
+  <h3>⬇ Download video or audio</h3>
+  <p class="mut">Uses <b>yt-dlp</b> (YouTube, Vimeo, SoundCloud, Bandcamp and about a thousand other sites).
+    Only download what you are allowed to, for example your own uploads, free or licensed material, or practice copies where your local law permits it.
+    Downloading from YouTube is against its terms of service.</p>
+  <input id="dlUrl" class="prompt one" type="text" spellcheck="false" placeholder="https://...">
+  <div class="gen-grid">
+    <label>Quality
+      <select id="dlQuality"><option value="360">360p</option><option value="480">480p</option><option value="720" selected>720p</option><option value="1080">1080p</option></select>
+    </label>
+    <label class="chk"><input type="checkbox" id="dlAudio"> Audio only</label>
+    <label class="chk"><input type="checkbox" id="dlLoad" checked> Open in the player when done</label>
+  </div>
+  <pre id="dlLog" class="dl-log"></pre>
+  <div class="row">
+    <button id="dlGo" class="primary">Download</button>
+    <button id="dlFolder" hidden>Show in folder</button>
+    <button id="dlUpdate" hidden title="Download the latest yt-dlp (use this when a download stops working)">Update downloader</button>
+    <span class="spacer"></span>
+    <button id="dlClose">Close</button>
+  </div>
+</dialog>
+
+<dialog id="audioDlg">
+  <h3>🎧 Audio analysis</h3>
+  <div class="info" id="audioStatus"></div>
+  <div id="audioBody"></div>
+  <div class="row">
+    <span class="mut">Works best on guitar, bass or keys. Drums, vocals and heavy distortion blur the result.</span>
+    <span class="spacer"></span>
+    <button id="audioClose">Close</button>
+  </div>
+</dialog>
+
+<script src="js/theory.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/generator.js"></script>
+<script src="js/audio-analysis.js"></script>
+<script src="js/player.js"></script>
+<script src="js/help.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+# downloaded by scripts/fetch-win-tools.sh (too large for git)
+vendor/win/*.exe
+vendor/win/*.zip
+.claude/
+*.log
+.DS_Store
+release/
