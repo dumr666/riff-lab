@@ -7,12 +7,16 @@
 **Write guitar and bass riffs. Find the scales and chords that fit. Practise along with any song.**
 
 [![Try it in your browser](https://img.shields.io/badge/▶_Try_it_in_your_browser-ff9d3d?style=for-the-badge)](https://dumr666.github.io/riff-lab/)
-&nbsp;
-[![Download](https://img.shields.io/badge/⬇_Download_the_app-2b3245?style=for-the-badge)](https://github.com/Dumr666/riff-lab/releases/latest)
 
-![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-rpm%20%7C%20deb%20%7C%20AppImage-FCC624?logo=linux&logoColor=black)
-![Browser](https://img.shields.io/badge/Browser-no%20install-4cd38b?logo=googlechrome&logoColor=white)
+**Download version 1.2.0:**
+
+[![Windows](https://img.shields.io/badge/⬇_Windows-.exe-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Dumr666/riff-lab/releases/latest/download/Riff-Lab-1.2.0-portable.exe)
+[![Linux AppImage](https://img.shields.io/badge/⬇_Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/Dumr666/riff-lab/releases/latest/download/Riff-Lab-1.2.0-x86_64.AppImage)
+[![Fedora](https://img.shields.io/badge/⬇_Fedora-.rpm-51A2DA?style=for-the-badge&logo=fedora&logoColor=white)](https://github.com/Dumr666/riff-lab/releases/latest/download/riff-lab-1.2.0.x86_64.rpm)
+[![Ubuntu / Debian](https://img.shields.io/badge/⬇_Ubuntu_/_Debian-.deb-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)](https://github.com/Dumr666/riff-lab/releases/latest/download/riff-lab_1.2.0_amd64.deb)
+
+<sub>[All downloads and release notes](https://github.com/Dumr666/riff-lab/releases/latest)</sub>
+
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 <br>
@@ -101,13 +105,13 @@ Each project is a folder with its tab, MP3s and videos, and it saves automatical
 
 Get the latest version from the **[Releases page](https://github.com/Dumr666/riff-lab/releases/latest)**.
 
-| | System | Download | Install |
+| | System | Download (click to download) | Install |
 |:-:|---|---|---|
-| 🪟 | **Windows** 10 / 11 | the `.exe` | Run it. Nothing gets installed, and the downloader is built in. |
-| 🎩 | **Fedora**, RHEL, openSUSE | the `.rpm` | `sudo dnf install ./riff-lab-*.rpm` |
-| 🐧 | **Debian**, Ubuntu, Mint | the `.deb` | `sudo apt install ./riff-lab_*.deb` |
-| 📦 | **Any Linux** | the `.AppImage` | `chmod +x Riff-Lab-*.AppImage`, then run it |
-| 🌐 | **Browser** | nothing | Open **[dumr666.github.io/riff-lab](https://dumr666.github.io/riff-lab/)** |
+| 🪟 | **Windows** 10 / 11 | [Riff-Lab-1.2.0-portable.exe](https://github.com/Dumr666/riff-lab/releases/latest/download/Riff-Lab-1.2.0-portable.exe) | Run it. Nothing gets installed, and the downloader is built in. |
+| 🎩 | **Fedora**, RHEL, openSUSE | [riff-lab-1.2.0.x86_64.rpm](https://github.com/Dumr666/riff-lab/releases/latest/download/riff-lab-1.2.0.x86_64.rpm) | `sudo dnf install ./riff-lab-*.rpm` |
+| 🐧 | **Debian**, Ubuntu, Mint | [riff-lab_1.2.0_amd64.deb](https://github.com/Dumr666/riff-lab/releases/latest/download/riff-lab_1.2.0_amd64.deb) | `sudo apt install ./riff-lab_*.deb` |
+| 📦 | **Any Linux** | [Riff-Lab-1.2.0-x86_64.AppImage](https://github.com/Dumr666/riff-lab/releases/latest/download/Riff-Lab-1.2.0-x86_64.AppImage) | `chmod +x Riff-Lab-*.AppImage`, then run it |
+| 🌐 | **Browser** | nothing to download | Open **[dumr666.github.io/riff-lab](https://dumr666.github.io/riff-lab/)** |
 
 > [!NOTE]
 > **Windows:** the exe is not code-signed, so SmartScreen may warn the first time. Click **More info → Run anyway**.
